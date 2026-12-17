@@ -1,0 +1,58 @@
+{
+  "fixtures": [
+    {
+      "title": "Nimbus Cloud Pricing Plans",
+      "content": "Nimbus Cloud offers three pricing tiers. The Starter plan costs $19 per month and includes 10GB of storage, 2 team seats, and email support. The Growth plan costs $79 per month and includes 200GB of storage, 10 team seats, priority email support, and access to the API. The Enterprise plan is custom priced and includes unlimited storage, unlimited seats, a dedicated account manager, and a 99.95% uptime SLA. All plans include a 14-day free trial and no credit card is required to start the trial. Annual billing gives a 20% discount compared to monthly billing on the Starter and Growth plans."
+    },
+    {
+      "title": "Nimbus Cloud Refund Policy",
+      "content": "Nimbus Cloud offers a 30-day money-back guarantee on all new subscriptions. To request a refund, email billing@nimbuscloud.example with your invoice number within 30 days of the original charge. Refunds are processed within 5 to 7 business days back to the original payment method. Refunds are not available for Enterprise contracts that have a signed annual service agreement, or for any usage-based overage charges already incurred. Downgrades mid-cycle are prorated and credited to the next invoice rather than refunded in cash."
+    },
+    {
+      "title": "Nimbus Cloud Data Retention and Backups",
+      "content": "Nimbus Cloud retains customer data for 90 days after a subscription is cancelled, after which it is permanently deleted from production systems. Automated backups are taken every 6 hours and retained for 14 days on the Growth and Enterprise plans; the Starter plan retains backups for 3 days. Customers can request a full data export in JSON or CSV format at any time from the account settings page. Backup restoration requests are handled by support and typically completed within 24 hours of request."
+    },
+    {
+      "title": "Nimbus Cloud API Rate Limits",
+      "content": "The Nimbus Cloud REST API enforces rate limits per API key. Starter plan keys are limited to 60 requests per minute. Growth plan keys are limited to 600 requests per minute. Enterprise plan keys have a default limit of 6000 requests per minute, which can be raised on request. When a client exceeds its limit, the API responds with HTTP 429 and a Retry-After header indicating the number of seconds to wait. Rate limit usage can be inspected via the X-RateLimit-Remaining response header on every API call."
+    },
+    {
+      "title": "Nimbus Cloud Security and Compliance",
+      "content": "Nimbus Cloud encrypts all data at rest using AES-256 and all data in transit using TLS 1.2 or higher. The platform is SOC 2 Type II certified and undergoes an annual third-party penetration test, with summary reports available to Enterprise customers under NDA. Multi-factor authentication is available for all accounts and is required for Enterprise accounts. Customer data is hosted in region-specific data centers in the United States and the European Union, and customers choose their data residency region at signup."
+    },
+    {
+      "title": "Nimbus Cloud Support Hours and Channels",
+      "content": "Starter and Growth plan customers can reach support via email at support@nimbuscloud.example, with replies typically within one business day for Starter and within 4 business hours for Growth. Enterprise customers get 24/7 phone and chat support in addition to email, backed by a 1-hour response SLA for critical severity incidents. Live chat is available Monday through Friday, 8am to 8pm Eastern Time, for all paid plans. Status updates and incident history are published at status.nimbuscloud.example."
+    }
+  ],
+  "cases": [
+    {"id": 1, "question": "How much does the Starter plan cost per month?", "expected_doc_title": "Nimbus Cloud Pricing Plans", "expected_keywords": ["19"], "should_find": true},
+    {"id": 2, "question": "How many team seats come with the Growth plan?", "expected_doc_title": "Nimbus Cloud Pricing Plans", "expected_keywords": ["10"], "should_find": true},
+    {"id": 3, "question": "Is a credit card required to start the free trial?", "expected_doc_title": "Nimbus Cloud Pricing Plans", "expected_keywords": ["no credit card"], "should_find": true},
+    {"id": 4, "question": "What discount do you get for paying annually on the Growth plan?", "expected_doc_title": "Nimbus Cloud Pricing Plans", "expected_keywords": ["20%"], "should_find": true},
+    {"id": 5, "question": "What uptime SLA does the Enterprise plan include?", "expected_doc_title": "Nimbus Cloud Pricing Plans", "expected_keywords": ["99.95"], "should_find": true},
+    {"id": 6, "question": "How long is the Nimbus Cloud money-back guarantee?", "expected_doc_title": "Nimbus Cloud Refund Policy", "expected_keywords": ["30-day", "30 day"], "should_find": true},
+    {"id": 7, "question": "How do I request a refund from Nimbus Cloud?", "expected_doc_title": "Nimbus Cloud Refund Policy", "expected_keywords": ["billing@nimbuscloud.example"], "should_find": true},
+    {"id": 8, "question": "How long do refunds take to process?", "expected_doc_title": "Nimbus Cloud Refund Policy", "expected_keywords": ["5 to 7", "5-7"], "should_find": true},
+    {"id": 9, "question": "Can I get a refund on an Enterprise annual contract?", "expected_doc_title": "Nimbus Cloud Refund Policy", "expected_keywords": ["not available"], "should_find": true},
+    {"id": 10, "question": "What happens to my data after I cancel my Nimbus Cloud subscription?", "expected_doc_title": "Nimbus Cloud Data Retention and Backups", "expected_keywords": ["90 days"], "should_find": true},
+    {"id": 11, "question": "How often are backups taken?", "expected_doc_title": "Nimbus Cloud Data Retention and Backups", "expected_keywords": ["6 hours"], "should_find": true},
+    {"id": 12, "question": "How long are backups retained on the Starter plan?", "expected_doc_title": "Nimbus Cloud Data Retention and Backups", "expected_keywords": ["3 days"], "should_find": true},
+    {"id": 13, "question": "In what formats can I export my data from Nimbus Cloud?", "expected_doc_title": "Nimbus Cloud Data Retention and Backups", "expected_keywords": ["json", "csv"], "should_find": true},
+    {"id": 14, "question": "What is the API rate limit for the Starter plan?", "expected_doc_title": "Nimbus Cloud API Rate Limits", "expected_keywords": ["60 requests"], "should_find": true},
+    {"id": 15, "question": "What is the API rate limit for the Growth plan?", "expected_doc_title": "Nimbus Cloud API Rate Limits", "expected_keywords": ["600 requests"], "should_find": true},
+    {"id": 16, "question": "What HTTP status code is returned when I exceed the API rate limit?", "expected_doc_title": "Nimbus Cloud API Rate Limits", "expected_keywords": ["429"], "should_find": true},
+    {"id": 17, "question": "Which response header shows remaining API rate limit?", "expected_doc_title": "Nimbus Cloud API Rate Limits", "expected_keywords": ["x-ratelimit-remaining"], "should_find": true},
+    {"id": 18, "question": "What encryption does Nimbus Cloud use for data at rest?", "expected_doc_title": "Nimbus Cloud Security and Compliance", "expected_keywords": ["aes-256"], "should_find": true},
+    {"id": 19, "question": "Is Nimbus Cloud SOC 2 certified?", "expected_doc_title": "Nimbus Cloud Security and Compliance", "expected_keywords": ["soc 2"], "should_find": true},
+    {"id": 20, "question": "Is multi-factor authentication required for Enterprise accounts?", "expected_doc_title": "Nimbus Cloud Security and Compliance", "expected_keywords": ["required"], "should_find": true},
+    {"id": 21, "question": "In which regions can I host my data with Nimbus Cloud?", "expected_doc_title": "Nimbus Cloud Security and Compliance", "expected_keywords": ["united states", "european union"], "should_find": true},
+    {"id": 22, "question": "What is the response SLA for critical incidents on the Enterprise plan?", "expected_doc_title": "Nimbus Cloud Support Hours and Channels", "expected_keywords": ["1-hour", "1 hour"], "should_find": true},
+    {"id": 23, "question": "What hours is live chat support available?", "expected_doc_title": "Nimbus Cloud Support Hours and Channels", "expected_keywords": ["8am to 8pm", "8am", "8pm"], "should_find": true},
+    {"id": 24, "question": "Where can I check Nimbus Cloud's incident history?", "expected_doc_title": "Nimbus Cloud Support Hours and Channels", "expected_keywords": ["status.nimbuscloud.example"], "should_find": true},
+    {"id": 25, "question": "Does Nimbus Cloud offer 24/7 phone support on the Growth plan?", "expected_doc_title": "Nimbus Cloud Support Hours and Channels", "expected_keywords": ["enterprise"], "should_find": true},
+    {"id": 26, "question": "What is the capital of France?", "expected_doc_title": null, "expected_keywords": [], "should_find": false},
+    {"id": 27, "question": "What is Nimbus Cloud's recommended recipe for sourdough bread?", "expected_doc_title": null, "expected_keywords": [], "should_find": false},
+    {"id": 28, "question": "Who won the World Cup in 2018?", "expected_doc_title": null, "expected_keywords": [], "should_find": false}
+  ]
+}

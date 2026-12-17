@@ -1,0 +1,60 @@
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  pest:
+    runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: pgvector/pgvector:pg16
+        env:
+          POSTGRES_DB: rag_testing
+          POSTGRES_USER: rag
+          POSTGRES_PASSWORD: rag_secret
+        ports:
+          - 5433:5432
+        options: >-
+          --health-cmd="pg_isready -U rag -d rag_testing"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=10
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.3"
+          extensions: pdo, pdo_pgsql, pgsql, mbstring, zip, redis
+          coverage: none
+
+      - name: Copy .env
+        run: cp .env.example .env
+
+      - name: Install dependencies
+        run: composer install --no-interaction --prefer-dist --no-progress
+
+      - name: Generate app key
+        run: php artisan key:generate --ansi
+
+      - name: Run migrations against the test database
+        env:
+          DB_CONNECTION: pgsql
+          DB_HOST: 127.0.0.1
+          DB_PORT: 5433
+          DB_DATABASE: rag_testing
+          DB_USERNAME: rag
+          DB_PASSWORD: rag_secret
+        run: php artisan migrate --force
+
+      - name: Run Pest
+        env:
+          RAG_EMBEDDER: fake
+          RAG_CHAT_CLIENT: fake
+        run: ./vendor/bin/pest --no-coverage
